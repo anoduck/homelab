@@ -7,7 +7,7 @@ configuration:
   analytics:
     provider: plausible
   locale: en-US
-  baseUrl: anoduck.github.io/homelab-work
+  baseUrl: anoduck.github.io/homelab
   ignorePatterns:
     - private
     - templates
