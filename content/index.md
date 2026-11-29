@@ -1,15 +1,15 @@
 ---
 title: HomeLab
 ---
-## The HomeLab
 
+<div style="display: block; margin: 0 auto;">
+<img src="anoduck-homelab.jpg" alt="Anoduck HomeLab">
+</div>
 
----
+<hr>
 
-![Anoduck HomeLab](anoduck-homelab.jpg)
-
----
-
-Links to pages are on the menu to your left.
+<p style="text-align: center;">
 
 |[Wiki](https://anoduck.github.io/wiki/) | [Github](https://github.com/anoduck)|
+
+</p>
