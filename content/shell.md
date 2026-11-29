@@ -6,19 +6,27 @@ tags:
   - scripts
   - shell
 ---
+## Intro
 
+Using the shell is the most basic and direct means of managing an informational system, and it is the primary means by which humans interface with the system. Shell scripts are files that use shell syntax and markup to perform numerous tasks as a batch or set. Therefore, the ability to write and maintain shell scripts is an essential skill for any system administrator.
 
-Using the shell is the easiest and most direct means of accomplishing anything on a computational system. It is the primary means by which humans interface with the system. 
+Good scripts are well documented, easy to read, aim for simplicity, avoid useless chatter, and handle errors cleanly. 
 
-Good scripts are well documented, easy to read, aim for simplicity, and avoids errors. 
-
-While there are many different shells out there, Bash is the most common. So, write your shell scripts in bash.
+While there are many different shells out there, Bash is the most common, and most often what is expected. So, the modus operandi is to write your shell scripts in bash, that is, unless conformity to a distribution chosen default shell is required.
 
 > [!INFO]
-> The native shell of OpenBSD is KSH, while FreeBSD uses SH version: 1998, MacOS now use ZSH, and Alpine Linux uses ASH.
+> The native shell of OpenBSD is KSH, while FreeBSD uses SH from 1998, MacOS(DarwinOS) officially uses ZSH, and Alpine Linux uses ASH.
+## Resources
 
-A good template to develop programs written in shell is [Bashew](https://github.com/pforret/bashew). 
+* [Bashew](https://github.com/pforret/bashew) - A good and exhaustive template for bash.
+* [Beddu](https://github.com/mjsarfatti/beddu) - A lightweight bash framework for interactive scripts.
+* [Bash Logger](https://github.com/GingerGraham/bash-logger) - A remarkably simply logging framework for Bash.
 
+Truth be told, as wonderfully developed and gloriously exhaustive as Bashew is, for the majority of scripts written it feels bulky, cumbersome, and a little like overkill. Often, it is preferable to simply slap a "shebang" at the top of the file, add your logging library, define your "case" switch, and get to it.
+
+## VNC Tunnel Script
+
+Below is a bash shell script used nearly everyday to create an SSH tunnel to pipe a VNC connection through. The VNC connection allows for a remote user to perform remote desktop administration. 
 ```bash
 #!/usr/bin/env bash
 # vim: set sw=4 sts=4 et ft=sh :

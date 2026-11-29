@@ -1,5 +1,5 @@
 ---
-title: Architecture
+title: Home Lab Architecture
 draft: false
 tags:
   - networking
