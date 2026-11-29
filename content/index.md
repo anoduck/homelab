@@ -1,16 +1,15 @@
 ---
-title: Welcome to Quartz
+title: HomeLab
 ---
-Links to pages are below in the table.
+## The HomeLab
 
-### Internal Links
 
-| Links            |          |           |
-| ---------------- | -------- | --------- |
-| [[architecture]] | [[just]] | [[shell]] |
-|                  |          |           |
+---
 
-### External Links
+![Anoduck HomeLab](anoduck-homelab.jpg)
 
-* [Wiki](https://anoduck.github.io/wiki/)
-* [Github](https://github.com/anoduck)
+---
+
+Links to pages are on the menu to your left.
+
+|[Wiki](https://anoduck.github.io/wiki/) | [Github](https://github.com/anoduck)|
