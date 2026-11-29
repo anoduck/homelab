@@ -1,7 +1,6 @@
 ---
 title: HomeLab
 ---
-
 <div style="display: block; margin: 0 auto;">
 <img src="anoduck-homelab.jpg" alt="Anoduck HomeLab">
 </div>
