@@ -12,6 +12,8 @@ tags:
 
 An Ansible playbook that transforms a stock Alpine Linux host into a security-hardened server.
 
+Repository: [Alpine Linux Playbook Repo](https://github.com/anoduck/ansible-hardened-alpine/)
+
 The playbook performs six jobs, in order:
 
 1. **System updates** — refreshes the apk index and upgrades all installed packages.

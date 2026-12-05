@@ -17,8 +17,12 @@ tags:
 title: Home Lab Network Layout
 ---
 flowchart LR
+	subgraph ISP_NET
+		WAN0@{ shape: bolt, label: "WAN $EXT_IP" }
+		LAN0.1@{ shape: bolt, label: "LAN $INT_IP" }
+	end
 	subgraph Jupiter Router
-		Wan@{ shape: bolt, label: "WAN $EXT_IP" }
+		WAN1@{ shape: bolt, label: "WAN $EXT_IP" }
 		LAN0@{ shape: bolt, label: "LAN0 10.0.0.1" }
 		LAN1@{ shape: bolt, label: "LAN1 10.0.2.1" }
 		DynDNS@{ shape: proc, label: "Dynamic DNS" }
@@ -46,13 +50,17 @@ flowchart LR
 	end
 	WWAN@{ shape: tri, label: "Wide Area Network" }
 	
-	LAN1-->Caddy1
-	LAN1-->Caddy2
-	LAN1-->VPN
-	LAN1-->NFS
-	LAN0-->Desktop-1
-	LAN0-->Desktop-2
-	WWAN-->Wan
+	LAN1<-->Caddy1
+	LAN1<-->Caddy2
+	LAN1<-->VPN
+	LAN1<-->NFS
+	LAN0<-->Desktop-1
+	LAN0<-->Desktop-2
+	DynDNS-->WAN1
+	LAN0<-->WAN1
+	LAN1<-->WAN1
+	WAN1<-->LAN0.1
+	WWAN<-->WAN0
 ```
 
 ### Example Architecture of Home Lab in Mermaid
