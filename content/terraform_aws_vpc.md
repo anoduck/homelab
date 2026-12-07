@@ -41,7 +41,7 @@ terraform {
   required_providers {
     aws = {
       source  = "hashicorp/aws"
-      version = "~> 5.0"
+      version = "~> 6.37"
     }
   }
 }
@@ -80,7 +80,7 @@ echo '*.tfvars' >> ./.gitignore
 OR if you are a fan of [gibo](https://github.com/simonwhitaker/gibo), as we are, then you can simply do
 
 ```bash
-gibo dump Terraform Emacs Vim >> .gitignore
+gibo dump Terraform Emacs Vim Backups >> .gitignore
 ```
 and your gitignore file is ready, along with your source tree, to define those variables.
 
@@ -94,7 +94,7 @@ public_subnet  = "XXX.XXX.XXX.XXX/24"
 egress_ports   = ["80", "443"]
 my_ip          = "XXX.XXX.XXX.XXX/32"
 instance_type  = "t3.micro"
-bucket_name    = "XXXXXX-XXXXXXXXXXXXX-us-XXXX-X-an"
+bucket_name    = "homelab-iac"
 ```
 
 Now it's time for the meat.
@@ -138,7 +138,8 @@ resource "aws_internet_gateway" "igw" {
 }
 
 resource "aws_s3_bucket" "terraform-vpc" {
-  bucket = var.bucket_name
+  bucket           = format("%s-%s-%s-an", var.bucket_name, data.aws_caller_identity.current.account_id, var.region)
+  bucket_namespace = "account-regional"
 }
 
 resource "aws_s3_bucket_public_access_block" "terraform-vpc" {
