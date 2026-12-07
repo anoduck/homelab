@@ -8,6 +8,24 @@ tags:
   - vpc
   - amazon-web-services
 ---
+```mermaid
+flowchart LR
+  you([Your IP /32]) -- "SSH 22" --> igw
+  subgraph VPC["VPC (vpc_cidr)"]
+    igw[Internet Gateway]
+    subgraph pub["Public subnet (AZ a)"]
+      ec2["EC2 Debian 12<br/>SG: ssh-in-web-out<br/>IAM instance profile"]
+    end
+    subgraph priv["Private subnet (AZ a)"]
+    end
+    rt[Public route table<br/>0.0.0.0/0 to IGW] --- pub
+    ep[S3 Gateway Endpoint] --- rt
+  end
+  ec2 -- "HTTP/HTTPS out" --> igw
+  ec2 -- "Get/Put via endpoint" --> s3[(S3 bucket<br/>versioned, SSE AES256)]
+```
+
+<script src="https://asciinema.org/a/ZJ2vfDALfiNe2G1z.js" id="asciicast-ZJ2vfDALfiNe2G1z" async="true"></script>
 ## Using terraform to setup an AWS VPC with S3 storage.
 
 Basically, it's like a Docker-Compose for grown ups. Except, it's not in yaml, it's in a json-ish syntax of it's own, and there are way more configuration variations. 
@@ -218,7 +236,7 @@ resource "aws_security_group" "viking" {
     protocol    = "tcp"
     cidr_blocks = [var.my_ip]
   }
-
+  
   dynamic "egress" {
     for_each = var.egress_ports
     content {
@@ -227,6 +245,14 @@ resource "aws_security_group" "viking" {
       protocol    = "tcp"
       cidr_blocks = ["0.0.0.0/0"]
     }
+  }
+  
+  egress {
+    description = "NTP out to Net"
+    from_port   = 123
+    to_port     = 123
+    protocol    = "udp"
+    cidr_blocks = ["0.0.0.0/0"]
   }
 
   tags = {
@@ -247,6 +273,12 @@ resource "aws_instance" "main" {
   key_name               = aws_key_pair.me.key_name
   tags                   = { Name = "starter-debian" }
   iam_instance_profile   = aws_iam_instance_profile.terraform-vpc.name
+  user_data = <<-EOF
+    #!/bin/sh
+    apt-get update
+    apt-get install -y python3 chrony
+    hostnamectl set-hostname starter-debian
+  EOF
 }
 
 output "instance_ip" {
