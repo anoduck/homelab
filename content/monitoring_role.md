@@ -419,8 +419,13 @@ The first block in this file tells ansible to:
 
 ```
 
-Both the Alpine and Debian task files primarily deal with installing the monitoring packages through their respective packaging systems.
+
+> [!INFO] Distribution Task Files
+> Both the Alpine and Debian task files primarily deal with installing the monitoring packages through their respective packaging systems.
+
 #### Alpine Tasks
+
+Alpine uses `apk` package manager, which support for is provided in the `community.general.apk` module.
 ```yaml
 ---
 - name: Monitoring packages
@@ -430,6 +435,8 @@ Both the Alpine and Debian task files primarily deal with installing the monitor
 
 ```
 #### Debian Tasks
+
+Debian adds the Grafana package repository and installs Grafana from there. Support for `apt` is builtin to ansible.
 ```yaml
 ---
 - name: Grafana APT signing key
@@ -452,6 +459,7 @@ Both the Alpine and Debian task files primarily deal with installing the monitor
 
 ```
 ### Templates
+
 As stated earlier, the big feature of setting up a monitoring role is the templates to configure monitoring. Which, to be utterly redundant, are written in Jinja templating language. Meaning they use a lot of `"{{ Braces }}"`.
 
 #### Alertmanager
@@ -490,6 +498,11 @@ receivers:
 
 ```
 #### Prometheus
+
+Prometheus uses two templates:
+1. Alert Rules
+2. Prometheus' Configuration
+
 ##### Alert_rules
 ```yaml
 # Managed by Ansible
@@ -557,6 +570,11 @@ scrape_configs:
 
 ```
 #### Grafana
+
+Grafana uses three types of templates:
+1. Dashboard Provider
+2. Datasources
+3. Dashboard
 ##### Dashboard Provider
 ```yaml
 # Managed by Ansible
@@ -588,9 +606,13 @@ datasources:
 
 ```
 ##### Dashboards
-###### CPU-Memory-Disk
 
-Checkout this pile of json.
+Grafana is configured to have three dashboards to monitor load and services:
+1. CPU-Memory-Disk
+2. Network
+3. Services
+
+###### CPU-Memory-Disk Dashboard
 
 ```json
 {
@@ -649,7 +671,7 @@ Checkout this pile of json.
 
 ```
 
-###### Network
+###### Network Dashboard
 
 ```json
 {
@@ -696,9 +718,7 @@ Checkout this pile of json.
 }
 
 ```
-
-###### Services
-
+###### Services Dashboard
 ```json
 {
   "title": "Services",

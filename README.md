@@ -1,17 +1,11 @@
-# Quartz v5
+<div style="display: block; margin: 0 auto;">
+<img src="anoduck-homelab.jpg" alt="Anoduck HomeLab">
+</div>
 
-> “[One] who works with the door open gets all kinds of interruptions, but [they] also occasionally gets clues as to what the world is and what might be important.” — Richard Hamming
+<hr>
 
-Quartz is a set of tools that helps you publish your [digital garden](https://jzhao.xyz/posts/networked-thought) and notes as a website for free.
+<p style="text-align: center;">
 
-🔗 Read the documentation and get started: https://quartz.jzhao.xyz/
+|[Wiki](https://anoduck.github.io/wiki/) | [Github](https://github.com/anoduck)|
 
-[Join the Discord Community](https://discord.gg/cRFFHYye7t)
-
-## Sponsors
-
-<p align="center">
-  <a href="https://github.com/sponsors/jackyzha0">
-    <img src="https://cdn.jsdelivr.net/gh/jackyzha0/jackyzha0/sponsorkit/sponsors.svg" />
-  </a>
 </p>
