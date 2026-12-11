@@ -16,7 +16,7 @@ tags:
 ---
 title: Home Lab Network Layout
 ---
-flowchart LR
+flowchart TD
 	subgraph ISP_NET
 		WAN0@{ shape: bolt, label: "WAN $EXT_IP" }
 		LAN0.1@{ shape: bolt, label: "LAN $INT_IP" }
